@@ -111,7 +111,7 @@ function Index() {
           return (
             <section key={week.number} className="scroll-mt-8">
               <div className="flex items-end justify-between gap-6 mb-6 flex-wrap">
-                <div className="flex items-start gap-5">
+              <div className="flex items-start gap-5">
                   <div
                     className="flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center text-white font-display font-bold text-2xl shadow-bold"
                     style={{ background: `var(--week-${week.number})` }}
@@ -119,7 +119,16 @@ function Index() {
                     {String(week.number).padStart(2, "0")}
                   </div>
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">Week {week.number}</p>
+                    <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                      Week {week.number}
+                      {(() => {
+                        const wk = items.slice().sort((a,b)=>a.day.localeCompare(b.day));
+                        const dates = wk.map(s=>s.date).filter(Boolean) as string[];
+                        if (!dates.length) return null;
+                        const fmt = (d:string)=>new Date(d).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+                        return <span className="ml-2 text-foreground/70">· {fmt(dates[0])}{dates[1] ? ` – ${fmt(dates[dates.length-1])}` : ""}</span>;
+                      })()}
+                    </p>
                     <h2 className="font-display text-3xl md:text-4xl font-bold leading-tight">{week.theme}</h2>
                     <p className="text-muted-foreground mt-1">{week.focus}</p>
                   </div>
