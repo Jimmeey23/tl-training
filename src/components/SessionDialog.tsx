@@ -18,7 +18,6 @@ type Props = {
 
 const MODES: TrainingMode[] = [
   "In-Studio",
-  "Classroom",
   "Virtual (Zoom)",
   "Hybrid",
   "On-Floor Shadow",
@@ -35,7 +34,7 @@ const empty = (week = 1): Omit<Session, "id"> => ({
   duration: "2 hrs",
   facilitator: "Jimmeey — Head of Sales & Client Servicing",
   date: "",
-  mode: "Classroom",
+  mode: "Virtual (Zoom)",
   location: "Physique 57 Studio — Mumbai",
   startTime: "11:00",
   goals: [],

@@ -15,8 +15,8 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Studio Supervisor Transition Program — 8-Week Calendar" },
-      { name: "description", content: "Interactive 8-week training calendar transitioning Sales Associates into Studio Supervisors. Add, edit, and manage sessions." },
+      { title: "From Associate to Team Leader — 8-Week Calendar" },
+      { name: "description", content: "Interactive 8-week training calendar for the From Associate to Team Leader program. Add, edit, and manage sessions." },
     ],
   }),
 });
@@ -63,7 +63,7 @@ function Index() {
             <Sparkles className="h-3 w-3" /> 8 weeks · 2 days/week · 2 hrs/session
           </div>
           <h1 className="font-display text-5xl md:text-7xl font-bold leading-[0.95] text-balance max-w-4xl">
-            Sales Associate <span className="text-accent">→</span> Studio Supervisor
+            From Associate to Team Leader
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-white/80 text-balance">
             A reframed transition program for experienced team members. Not fundamentals —

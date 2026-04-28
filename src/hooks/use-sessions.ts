@@ -3,14 +3,21 @@ import { INITIAL_SESSIONS, type Session, newId } from "@/lib/training-data";
 
 const KEY = "studio-supervisor-sessions-v5-p57-customisable";
 
+const migrateSession = (session: Session): Session =>
+  session.mode === "Classroom"
+    ? { ...session, mode: "Virtual (Zoom)" }
+    : session;
+
+const migrateSessions = (sessions: Session[]) => sessions.map(migrateSession);
+
 export function useSessions() {
   const [sessions, setSessions] = useState<Session[]>(() => {
     if (typeof window === "undefined") return INITIAL_SESSIONS;
     try {
       const raw = localStorage.getItem(KEY);
-      return raw ? (JSON.parse(raw) as Session[]) : INITIAL_SESSIONS;
+      return raw ? migrateSessions(JSON.parse(raw) as Session[]) : migrateSessions(INITIAL_SESSIONS);
     } catch {
-      return INITIAL_SESSIONS;
+      return migrateSessions(INITIAL_SESSIONS);
     }
   });
 

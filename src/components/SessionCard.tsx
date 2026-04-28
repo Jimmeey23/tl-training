@@ -39,11 +39,25 @@ export function SessionCard({ session, onEdit, onDelete }: Props) {
               {session.title}
             </h3>
           </div>
-          <div className="flex opacity-0 group-hover:opacity-100 transition-opacity">
-            <Button size="icon" variant="ghost" className="h-8 w-8" onClick={onEdit}>
+          <div className="flex opacity-100 transition-opacity">
+            <Button
+              size="icon"
+              variant="ghost"
+              className="h-8 w-8"
+              onClick={onEdit}
+              aria-label={`Edit ${session.title}`}
+              title="Edit session"
+            >
               <Pencil className="h-3.5 w-3.5" />
             </Button>
-            <Button size="icon" variant="ghost" className="h-8 w-8 text-destructive hover:text-destructive" onClick={onDelete}>
+            <Button
+              size="icon"
+              variant="ghost"
+              className="h-8 w-8 text-destructive hover:text-destructive"
+              onClick={onDelete}
+              aria-label={`Delete ${session.title}`}
+              title="Delete session"
+            >
               <Trash2 className="h-3.5 w-3.5" />
             </Button>
           </div>

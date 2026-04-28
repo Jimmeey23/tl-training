@@ -136,7 +136,7 @@ const S = (
 
 export const INITIAL_SESSIONS: Session[] = [
   // ───────── WEEK 1 ─────────
-  S(1, "Day 1", "2026-05-06", "Classroom",
+  S(1, "Day 1", "2026-05-06", "Virtual (Zoom)",
     "From Top Performer to Team Leader: The Identity Shift",
     [
       "What actually changes the day you become a Team Leader",
@@ -164,7 +164,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "Read the Studio Supervisor JD twice. Write down the 3 hardest parts of the role for you personally.",
     "Submit identity statement + stop/start list to Jimmeey by EOD.",
   ),
-  S(1, "Day 2", "2026-05-08", "Classroom",
+  S(1, "Day 2", "2026-05-08", "Virtual (Zoom)",
     "Authority, Respect & Carrying the Physique 57 Standard",
     [
       "Stepping into authority without ego",
@@ -221,7 +221,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "Observe your current Studio Supervisor for one full day and note their routine.",
     "Run the studio's opening + huddle live, observed by Jimmeey.",
   ),
-  S(2, "Day 2", "2026-05-15", "Classroom",
+  S(2, "Day 2", "2026-05-15", "Virtual (Zoom)",
     "Communication Hygiene: With Your Team, With Jimmeey, With Everyone Else",
     [
       "Talking to your team clearly and respectfully",
@@ -251,7 +251,7 @@ export const INITIAL_SESSIONS: Session[] = [
   ),
 
   // ───────── WEEK 3 ─────────
-  S(3, "Day 1", "2026-05-20", "Classroom",
+  S(3, "Day 1", "2026-05-20", "Virtual (Zoom)",
     "Scheduling, Shift Coverage & Studio Discipline",
     [
       "Building rosters for a 3–4 person team",
@@ -367,7 +367,7 @@ export const INITIAL_SESSIONS: Session[] = [
   ),
 
   // ───────── WEEK 5 ─────────
-  S(5, "Day 1", "2026-06-03", "Classroom",
+  S(5, "Day 1", "2026-06-03", "Virtual (Zoom)",
     "Owning the Studio's Daily & Weekly Sales Number",
     [
       "From 'my target' to 'our target'",
@@ -454,7 +454,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "Walk into 2 luxury hospitality venues this week. Note 5 things they do at touchpoints.",
     "Mystery-client check on your studio scored against Physique 57 standards.",
   ),
-  S(6, "Day 2", "2026-06-12", "Classroom",
+  S(6, "Day 2", "2026-06-12", "Virtual (Zoom)",
     "Renewals, Upsell & Spotting At-Risk Clients",
     [
       "Driving renewals and upgrades",
@@ -512,7 +512,7 @@ export const INITIAL_SESSIONS: Session[] = [
     "Audit your own pipeline today. Count entries that fail the standards.",
     "Submit 5 daily CRM audits + 1 weekly hygiene report to Jimmeey.",
   ),
-  S(7, "Day 2", "2026-06-19", "Classroom",
+  S(7, "Day 2", "2026-06-19", "Virtual (Zoom)",
     "Reading the Numbers & Reporting Up to Jimmeey",
     [
       "Interpreting your studio's data",
