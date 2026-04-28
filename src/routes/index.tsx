@@ -138,6 +138,17 @@ function Index() {
                 </Button>
               </div>
 
+              <div className="grid md:grid-cols-2 gap-3 mb-6">
+                <div className="rounded-xl border bg-card p-4">
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1">Week goal</p>
+                  <p className="text-sm font-medium leading-snug">{week.goal}</p>
+                </div>
+                <div className="rounded-xl border bg-card p-4">
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1">Success metric</p>
+                  <p className="text-sm font-medium leading-snug">{week.successMetric}</p>
+                </div>
+              </div>
+
               {items.length === 0 ? (
                 <div className="rounded-2xl border-2 border-dashed p-10 text-center text-muted-foreground">
                   No sessions yet for this week.
