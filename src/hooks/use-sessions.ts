@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { INITIAL_SESSIONS, type Session, newId } from "@/lib/training-data";
 
-const KEY = "studio-supervisor-sessions-v3-teamleader-dated";
+const KEY = "studio-supervisor-sessions-v4-p57-jimmeey";
 
 export function useSessions() {
   const [sessions, setSessions] = useState<Session[]>(() => {
