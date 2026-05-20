@@ -1,14 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { Plus, RotateCcw, Sparkles, Target, TrendingUp, Users } from "lucide-react";
+import { CheckCircle2, Plus, RotateCcw, Sparkles, Target, TrendingUp, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSessions } from "@/hooks/use-sessions";
 import { WEEKS, type Session } from "@/lib/training-data";
 import { SessionCard } from "@/components/SessionCard";
 import { SessionDialog } from "@/components/SessionDialog";
 import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
-  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
 export const Route = createFileRoute("/")({
@@ -16,13 +23,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "From Associate to Team Leader — 8-Week Calendar" },
-      { name: "description", content: "Interactive 8-week training calendar for the From Associate to Team Leader program. Add, edit, and manage sessions." },
+      {
+        name: "description",
+        content:
+          "Interactive 8-week training calendar for the From Associate to Team Leader program. Add, edit, and manage sessions.",
+      },
     ],
   }),
 });
 
 function Index() {
-  const { sessions, upsert, remove, create, reset } = useSessions();
+  const { sessions, upsert, remove, updateStatus, create, reset } = useSessions();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Session | null>(null);
   const [defaultWeek, setDefaultWeek] = useState<number | undefined>(undefined);
@@ -41,6 +52,7 @@ function Index() {
   }, [sessions]);
 
   const totalHours = sessions.length * 2;
+  const completedSessions = sessions.filter((session) => session.status === "completed").length;
 
   const openNew = (week?: number) => {
     setEditing(null);
@@ -72,18 +84,38 @@ function Index() {
 
           <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl">
             <Stat icon={<Target className="h-4 w-4" />} label="Weeks" value="8" />
-            <Stat icon={<TrendingUp className="h-4 w-4" />} label="Sessions" value={String(sessions.length)} />
-            <Stat icon={<Users className="h-4 w-4" />} label="Total hours" value={`${totalHours}`} />
-            <Stat icon={<Sparkles className="h-4 w-4" />} label="Themes" value="8" />
+            <Stat
+              icon={<TrendingUp className="h-4 w-4" />}
+              label="Sessions"
+              value={String(sessions.length)}
+            />
+            <Stat
+              icon={<Users className="h-4 w-4" />}
+              label="Total hours"
+              value={`${totalHours}`}
+            />
+            <Stat
+              icon={<CheckCircle2 className="h-4 w-4" />}
+              label="Completed"
+              value={`${completedSessions}/${sessions.length}`}
+            />
           </div>
 
           <div className="mt-10 flex flex-wrap gap-3">
-            <Button size="lg" onClick={() => openNew()} className="bg-white text-secondary hover:bg-white/90">
+            <Button
+              size="lg"
+              onClick={() => openNew()}
+              className="bg-white text-secondary hover:bg-white/90"
+            >
               <Plus className="h-4 w-4 mr-1.5" /> Add session
             </Button>
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button size="lg" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"
+                >
                   <RotateCcw className="h-4 w-4 mr-1.5" /> Reset to default
                 </Button>
               </AlertDialogTrigger>
@@ -111,7 +143,7 @@ function Index() {
           return (
             <section key={week.number} className="scroll-mt-8">
               <div className="flex items-end justify-between gap-6 mb-6 flex-wrap">
-              <div className="flex items-start gap-5">
+                <div className="flex items-start gap-5">
                   <div
                     className="flex-shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center text-white font-display font-bold text-2xl shadow-bold"
                     style={{ background: `var(--week-${week.number})` }}
@@ -122,14 +154,25 @@ function Index() {
                     <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
                       Week {week.number}
                       {(() => {
-                        const wk = items.slice().sort((a,b)=>a.day.localeCompare(b.day));
-                        const dates = wk.map(s=>s.date).filter(Boolean) as string[];
+                        const wk = items.slice().sort((a, b) => a.day.localeCompare(b.day));
+                        const dates = wk.map((s) => s.date).filter(Boolean) as string[];
                         if (!dates.length) return null;
-                        const fmt = (d:string)=>new Date(d).toLocaleDateString(undefined,{month:"short",day:"numeric"});
-                        return <span className="ml-2 text-foreground/70">· {fmt(dates[0])}{dates[1] ? ` – ${fmt(dates[dates.length-1])}` : ""}</span>;
+                        const fmt = (d: string) =>
+                          new Date(d).toLocaleDateString(undefined, {
+                            month: "short",
+                            day: "numeric",
+                          });
+                        return (
+                          <span className="ml-2 text-foreground/70">
+                            · {fmt(dates[0])}
+                            {dates[1] ? ` – ${fmt(dates[dates.length - 1])}` : ""}
+                          </span>
+                        );
                       })()}
                     </p>
-                    <h2 className="font-display text-3xl md:text-4xl font-bold leading-tight">{week.theme}</h2>
+                    <h2 className="font-display text-3xl md:text-4xl font-bold leading-tight">
+                      {week.theme}
+                    </h2>
                     <p className="text-muted-foreground mt-1">{week.focus}</p>
                   </div>
                 </div>
@@ -140,11 +183,15 @@ function Index() {
 
               <div className="grid md:grid-cols-2 gap-3 mb-6">
                 <div className="rounded-xl border bg-card p-4">
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1">Week goal</p>
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1">
+                    Week goal
+                  </p>
                   <p className="text-sm font-medium leading-snug">{week.goal}</p>
                 </div>
                 <div className="rounded-xl border bg-card p-4">
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1">Success metric</p>
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1">
+                    Success metric
+                  </p>
                   <p className="text-sm font-medium leading-snug">{week.successMetric}</p>
                 </div>
               </div>
@@ -161,6 +208,7 @@ function Index() {
                       session={s}
                       onEdit={() => openEdit(s)}
                       onDelete={() => setConfirmDelete(s)}
+                      onStatusChange={(status) => updateStatus(s.id, status)}
                     />
                   ))}
                 </div>
@@ -170,7 +218,9 @@ function Index() {
         })}
 
         <footer className="pt-12 border-t text-center text-sm text-muted-foreground">
-          <p className="font-display text-lg text-foreground">Think in numbers. Manage people. Fix problems. Drive outcomes.</p>
+          <p className="font-display text-lg text-foreground">
+            Think in numbers. Manage people. Fix problems. Drive outcomes.
+          </p>
           <p className="mt-2">Sessions are saved locally to your browser.</p>
         </footer>
       </main>

@@ -7,11 +7,22 @@ export type TrainingMode =
   | "Roleplay Lab"
   | "1:1 Coaching";
 
+export const SESSION_STATUSES = ["pending", "rescheduled", "completed"] as const;
+
+export type SessionStatus = (typeof SESSION_STATUSES)[number];
+
+export const SESSION_STATUS_LABELS: Record<SessionStatus, string> = {
+  pending: "Pending",
+  rescheduled: "Rescheduled",
+  completed: "Completed",
+};
+
 export type Session = {
   id: string;
   weekNumber: number;
   day: "Day 1" | "Day 2";
   title: string;
+  status: SessionStatus;
   topics: string[];
   subtopics: string[];
   duration: string;
@@ -119,6 +130,7 @@ const S = (
   day,
   date,
   mode,
+  status: "pending",
   title,
   topics,
   subtopics,
