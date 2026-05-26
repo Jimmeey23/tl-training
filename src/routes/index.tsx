@@ -1,11 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { CheckCircle2, Plus, RotateCcw, Sparkles, Target, TrendingUp, Users } from "lucide-react";
+import {
+  BookOpen,
+  CheckCircle2,
+  Plus,
+  RotateCcw,
+  Sparkles,
+  Target,
+  TrendingUp,
+  Users,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSessions } from "@/hooks/use-sessions";
 import { WEEKS, type Session } from "@/lib/training-data";
 import { SessionCard } from "@/components/SessionCard";
 import { SessionDialog } from "@/components/SessionDialog";
+import { TeamLeaderManual } from "@/components/TeamLeaderManual";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -38,6 +48,7 @@ function Index() {
   const [editing, setEditing] = useState<Session | null>(null);
   const [defaultWeek, setDefaultWeek] = useState<number | undefined>(undefined);
   const [confirmDelete, setConfirmDelete] = useState<Session | null>(null);
+  const [manualOpen, setManualOpen] = useState(false);
 
   const grouped = useMemo(() => {
     const map = new Map<number, Session[]>();
@@ -104,6 +115,14 @@ function Index() {
           <div className="mt-10 flex flex-wrap gap-3">
             <Button
               size="lg"
+              onClick={() => setManualOpen((open) => !open)}
+              className="bg-accent text-accent-foreground hover:bg-accent/90"
+            >
+              <BookOpen className="h-4 w-4 mr-1.5" />
+              {manualOpen ? "Hide training manual" : "Open training manual"}
+            </Button>
+            <Button
+              size="lg"
               onClick={() => openNew()}
               className="bg-white text-secondary hover:bg-white/90"
             >
@@ -135,6 +154,8 @@ function Index() {
           </div>
         </div>
       </header>
+
+      {manualOpen && <TeamLeaderManual onClose={() => setManualOpen(false)} />}
 
       {/* WEEKS */}
       <main className="max-w-7xl mx-auto px-6 py-16 space-y-16">
