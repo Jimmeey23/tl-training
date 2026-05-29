@@ -27,6 +27,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -115,11 +116,11 @@ function Index() {
           <div className="mt-10 flex flex-wrap gap-3">
             <Button
               size="lg"
-              onClick={() => setManualOpen((open) => !open)}
+              onClick={() => setManualOpen(true)}
               className="bg-accent text-accent-foreground hover:bg-accent/90"
             >
               <BookOpen className="h-4 w-4 mr-1.5" />
-              {manualOpen ? "Hide training manual" : "Open training manual"}
+              Open training manual
             </Button>
             <Button
               size="lg"
@@ -155,7 +156,15 @@ function Index() {
         </div>
       </header>
 
-      {manualOpen && <TeamLeaderManual onClose={() => setManualOpen(false)} />}
+      <Dialog open={manualOpen} onOpenChange={setManualOpen}>
+        <DialogContent className="max-h-[calc(100vh-1.5rem)] w-[calc(100vw-1.5rem)] max-w-7xl overflow-y-auto p-0 [&>button:last-child]:hidden">
+          <DialogTitle className="sr-only">Team Leader Training Manual</DialogTitle>
+          <DialogDescription className="sr-only">
+            Internal Physique 57 India team leader training manual.
+          </DialogDescription>
+          <TeamLeaderManual onClose={() => setManualOpen(false)} />
+        </DialogContent>
+      </Dialog>
 
       {/* WEEKS */}
       <main className="max-w-7xl mx-auto px-6 py-16 space-y-16">
